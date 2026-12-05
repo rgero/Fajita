@@ -57,12 +57,12 @@ describe("ActiveQueueDialog", () => {
   // RENDER TESTS
   // ------------------------
 
-  it("renders Live Queues title", () => {
+  it("renders Active Queues title", () => {
     mockOpen = true;
 
     render(<ActiveQueueDialog />);
 
-    expect(screen.getByText("Live Queues")).toBeInTheDocument();
+    expect(screen.getByText("Active Queues")).toBeInTheDocument();
   });
 
   it("passes open state into Dialog", () => {

@@ -16,16 +16,15 @@ const FooterProgressBar = () => {
   const [currentProgress, setProgress] = useState<number>(0);
   
   const processProgress = useCallback( (progressResponse: ProgressResponse) => {
-    console.log(progressResponse);
     if (progressResponse.queue_id === queueData.id)
     {
       setProgress(progressResponse.progress);
     }
-  }, [queueData])
+  }, [queueData.id])
 
   useEffect(() => {
     if (!socket) return;
-    socket.on("player_progress", (data) => console.log(data));
+    socket.on("player_progress", processProgress);
     return () => {
       socket.off("player_progress", processProgress);
     };

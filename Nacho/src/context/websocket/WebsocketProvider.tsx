@@ -77,6 +77,9 @@ const SocketProvider = ({ children }: { children: React.ReactNode }) => {
     const handleQueueUpdated = () => {
       void refetch();
     };
+    const handleNotification = (_notification: SocketNotification) => {
+      void refetch();
+    };
     const handleLiveQueuesUpdated = (ack: QueueAck) => {
       void queryClient.invalidateQueries({ queryKey: ["liveQueues"] });
       if (ack?.queue_id === queueId) void refetch();
@@ -88,6 +91,7 @@ const SocketProvider = ({ children }: { children: React.ReactNode }) => {
     newSocket.on("join_ack", handleJoinAck);
     newSocket.on("status", handleStatus);
     newSocket.on("player_progress", (data) => console.log(data));
+    newSocket.on("notification", handleNotification);
     newSocket.on("queue_updated", handleQueueUpdated);
     newSocket.on("live_queues_updated", handleLiveQueuesUpdated);
     if (newSocket.connected) handleConnect();
@@ -100,6 +104,7 @@ const SocketProvider = ({ children }: { children: React.ReactNode }) => {
       newSocket.off("connect_error", handleConnectionError);
       newSocket.off("join_ack", handleJoinAck);
       newSocket.off("status", handleStatus);
+      newSocket.off("notification", handleNotification);
       newSocket.off("queue_updated", handleQueueUpdated);
       newSocket.off("live_queues_updated", handleLiveQueuesUpdated);
       newSocket.off("player_progress", (data) => console.log(data));

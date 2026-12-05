@@ -54,19 +54,23 @@ const ActiveQueueList = ({closeFn} : {closeFn: () => void}) => {
       return a.locked ? 1 : -1;
     }
 
-    return (a.owner?.first_name ?? "").localeCompare(b.owner?.first_name ?? "", undefined, { sensitivity: "base" });
+    return (a.owner?.name ?? "").localeCompare(b.owner?.name ?? "", undefined, { sensitivity: "base" });
   });
 
   return (
     <Stack spacing={2} sx={{ paddingTop: 3 }}>
       {sortedQueues.map( (queue) => {
+        if (!queue.id) {
+          throw new Error("Live queue is missing its id.");
+        }
+
         return (
           <ActiveQueueListItem
             key={queue.id}
-            owner={queue.owner.first_name}
+            owner={queue.owner?.name ?? ""}
             id={queue.id}
-            image={queue.owner.picture}
-            isLocked={queue.locked}
+            image={queue.owner?.picture}
+            isLocked={queue.locked ?? false}
             closeFn={closeFn}
           />
         )

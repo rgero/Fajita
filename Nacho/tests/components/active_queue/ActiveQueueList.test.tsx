@@ -59,8 +59,8 @@ describe("ActiveQueueList", () => {
     });
 
     render(<ActiveQueueList closeFn={closeFn} />);
-    expect(screen.getByText("No live queues")).toBeInTheDocument();
-    expect(screen.getByText("A queue appears while its player is connected.")).toBeInTheDocument();
+    expect(screen.getByText("No active queues")).toBeInTheDocument();
+    expect(screen.getByText("Check back later.")).toBeInTheDocument();
   });
 
   it("renders the compact empty state when queues is undefined", () => {
@@ -71,8 +71,8 @@ describe("ActiveQueueList", () => {
     });
 
     render(<ActiveQueueList closeFn={closeFn} />);
-    expect(screen.getByText("No live queues")).toBeInTheDocument();
-    expect(screen.getByText("A queue appears while its player is connected.")).toBeInTheDocument();
+    expect(screen.getByText("No active queues")).toBeInTheDocument();
+    expect(screen.getByText("Check back later.")).toBeInTheDocument();
   });
 
   it("renders queue items when queues exist", () => {
