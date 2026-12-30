@@ -20,6 +20,7 @@ const CompactStashCard: React.FC<Props> = ({ data }) => {
       position: 'relative',
       width:"100%",
       height: "110px",
+      overflow: "hidden",
       transition: "background-color 0.3s ease"
     },
     overlay: {
@@ -44,19 +45,29 @@ const CompactStashCard: React.FC<Props> = ({ data }) => {
   return (
     <Card sx={styles.cardStyle}>
       <InfoOverlayButton youtubeId={data.video.video_id} disableHanded={true} smallButton={true}/>
-      <CardActionArea sx={{display: 'flex'}} onClick={processSelect}>
+      <CardActionArea
+        sx={{
+          display: 'flex',
+          height: "100%",
+          minHeight: 0,
+          alignItems: "stretch",
+        }}
+        onClick={processSelect}
+      >
         <CardMedia
           component="img"
           sx={{
-            width: 150,
+            width: 120,
+            minWidth: 120,
             height: "100%",
             objectFit: "cover",
+            flex: "0 0 120px",
           }}
           image={thumbnail}
           alt={title}
         />
         <Typography sx={styles.overlay} variant="caption">{getParsedDuration(duration)}</Typography>
-        <CardContent sx={{flexGrow: 1, minWidth: {xs:"70%", md: "55%"}, marginBottom: "15px"}}>
+        <CardContent sx={{flex: "1 1 auto", minWidth: 0, marginBottom: "15px"}}>
           <Typography noWrap variant="subtitle2">{title}</Typography>
         </CardContent>
       </CardActionArea>
