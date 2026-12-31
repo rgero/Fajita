@@ -7,14 +7,14 @@ WORKDIR /Nacho
 # Copy package.json and package-lock.json (if available)
 COPY Nacho/package*.json ./
 
-# Copy the .env file
-COPY .env ./
-
 # Install dependencies
 RUN npm install
 
 # Copy the rest of the application code
 COPY Nacho ./
+
+# Copy the root .env after Nacho so it is the build-time Vite environment
+COPY .env ./
 
 # Build the React app
 RUN npm run build
