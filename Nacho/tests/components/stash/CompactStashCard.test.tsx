@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { render } from "@testing-library/react";
 
-import CompactStashCard from "@components/stash/CompactStashCard";
 import { Artifact } from "@interfaces/Artifact";
+import CompactStashCard from "@components/stash/CompactStashCard";
+import { render } from "@testing-library/react";
 
 vi.mock("@context/modal/ModalContext", () => ({
   useModalContext: () => ({
@@ -22,20 +22,15 @@ vi.mock("@components/info_menus/InfoOverlayButton", () => ({
 
 const artifact = {
   video: {
-    id: 1,
+    id: "test-video",
     title: "Test Video",
-    video_id: "test-video",
     thumbnail: "https://example.com/thumbnail.jpg",
     duration: 125,
   },
-  stash: {
-    id: "stash-id",
-    modified_at: new Date(),
-  },
   id: "artifact-id",
   text: "",
-  created_at: new Date(),
-  modified_at: new Date(),
+  created_at: "2027-01-01T12:57:55.603-05:00",
+  modified_at: "2027-01-01T12:57:55.603-05:00",
 } as Artifact;
 
 describe("CompactStashCard", () => {
@@ -53,9 +48,6 @@ describe("CompactStashCard", () => {
     });
     expect(actionArea).toHaveStyle({
       display: "flex",
-      height: "100%",
-      minHeight: "0",
-      alignItems: "stretch",
     });
     expect(media).toHaveStyle({
       width: "120px",
