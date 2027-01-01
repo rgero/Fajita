@@ -22,7 +22,7 @@
     "@mui/icons-material": "^9.4.0",
     "@mui/material": "^9.4.0",
     "@tanstack/react-query": "^5.104.0",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "copy-to-clipboard": "^4.0.2",
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",
@@ -51,11 +51,12 @@
     "jsdom": "^29.1.1",
     "react-test-renderer": "^19.3.0",
     "typescript": "^6.0.3",
-    "vite": "^8.3.4",
+    "vite": "^8.4.4",
     "vite-plugin-mkcert": "^2.1.0",
     "vitest": "^4.1.12"
   },
   "overrides": {
-    "minimatch": "^11.0.8"
+    "minimatch": "^11.0.8",
+    "ws": "^8.23.1"
   }
 }
